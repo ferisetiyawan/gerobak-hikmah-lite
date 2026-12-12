@@ -200,9 +200,10 @@
     if (state.mode === 'vector' && state.riveCtx) {
       const t = typeof timeSec === 'number' ? timeSec : 0;
 
-      // Mode cerita Episode 23 (12 beat lengkap + scene khusus)
-      if (!state.overrideCharacter && window.Eps23Scenes && activeSeg && activeSeg.beat) {
-        window.Eps23Scenes.renderBeat(state.riveCtx, activeSeg.beat, t, activeSeg.start, activeSeg.end);
+      // Mode cerita per-episode (window.EpisodeScenes / window.Eps23Scenes)
+      const episodeScenes = window.EpisodeScenes || window.Eps23Scenes;
+      if (!state.overrideCharacter && episodeScenes && typeof episodeScenes.renderBeat === 'function' && activeSeg && activeSeg.beat) {
+        episodeScenes.renderBeat(state.riveCtx, activeSeg.beat, t, activeSeg.start, activeSeg.end);
         return;
       }
 

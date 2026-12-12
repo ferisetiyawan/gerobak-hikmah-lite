@@ -4,8 +4,9 @@
   "description": "Lightweight 2.5D vertical cartoon video pipeline (1080x1920 @ 30fps) using HyperFrames, GSAP, and Rive",
   "main": "scripts/generate-timeline.js",
   "scripts": {
+    "new:episode": "node scripts/new-episode.js",
     "build:timeline": "node scripts/generate-timeline.js",
-    "preview": "hyperframes preview src",
+    "preview": "bash scripts/preview.sh",
     "render": "bash scripts/render.sh"
   },
   "keywords": [],

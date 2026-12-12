@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Kisah Gang Melati — Episode 23: Kertas di Kalung Gembul</title>
+  <link rel="stylesheet" href="./.engine/styles.css" />
+  <script>
+    window.__RIVE_READY__ = false;
+  </script>
+</head>
+<body>
+  <main
+    id="stage"
+    class="stage"
+    data-composition-id="root"
+    data-start="0"
+    data-duration="38"
+    data-width="1080"
+    data-height="1920"
+    data-fps="30"
+  >
+    <!-- Layer 1: Background Parallax Layer -->
+    <section id="bg-layer" class="layer bg-layer clip" data-start="0" data-duration="38" data-track-index="0" aria-hidden="true">
+      <div id="bg-sky" class="bg-plane bg-sky"></div>
+      <div id="bg-moon-glow" class="bg-plane bg-moon-glow"></div>
+      <svg id="bg-far" class="bg-plane bg-far" viewBox="0 0 1280 2160" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="farSilhouette" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#16203a" />
+            <stop offset="100%" stop-color="#0a0f1f" />
+          </linearGradient>
+        </defs>
+        <path d="M0,1260 L120,1180 L230,1240 L390,1100 L540,1210 L710,1120 L880,1220 L1050,1080 L1280,1200 L1280,2160 L0,2160 Z" fill="url(#farSilhouette)" />
+      </svg>
+      <svg id="bg-mid" class="bg-plane bg-mid" viewBox="0 0 1280 2160" preserveAspectRatio="xMidYMid slice">
+        <path d="M0,1640 Q640,1540 1280,1640 L1280,2160 L0,2160 Z" fill="#05070e" />
+      </svg>
+    </section>
+
+    <!-- Layer 2: Character & Scene Canvas -->
+    <section id="character-layer" class="layer character-layer clip" data-start="0" data-duration="38" data-track-index="1">
+      <div id="character-rig" class="character-rig">
+        <canvas id="rive-canvas" width="1080" height="1920"></canvas>
+      </div>
+    </section>
+
+    <!-- Layer 3: Atmosphere Layer -->
+    <section id="atmosphere-layer" class="layer atmosphere-layer clip" data-start="0" data-duration="38" data-track-index="2" aria-hidden="true">
+      <canvas id="particles-canvas" width="1080" height="1920"></canvas>
+      <div class="mist-band"></div>
+      <div class="vignette"></div>
+    </section>
+
+    <!-- Layer 4: Dynamic Subtitle & Single-Overlay Layer -->
+    <section id="subtitle-layer" class="layer subtitle-layer clip" data-start="0" data-duration="38" data-track-index="3">
+      <div id="overlay-top" class="overlay-top" aria-hidden="true"></div>
+      <div id="overlay-pill" class="overlay-pill" aria-hidden="true"></div>
+      <div class="subtitle-safe-area">
+        <div id="subtitle-box" class="subtitle-box">
+          <p id="subtitle-text" class="subtitle-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Runtime ringan via CDN + Shared Engine (.engine/) + Episode Files -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://unpkg.com/@rive-app/canvas@2.24.0"></script>
+  <script src="./timeline-data.js"></script>
+  <script src="./.engine/characters.js"></script>
+  <script src="./scenes.js"></script>
+  <script src="./.engine/app.js"></script>
+</body>
+</html>

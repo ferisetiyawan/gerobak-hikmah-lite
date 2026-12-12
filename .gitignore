@@ -1,5 +1,9 @@
 node_modules/
 output/*.mp4
+episodes/*/.engine/
+episodes/*/.hyperframes/
+episodes/*/.thumbnails/
+episodes/*/output/*.mp4
 src/.hyperframes/
 src/.thumbnails/
 .hyperframes/

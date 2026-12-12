@@ -750,7 +750,8 @@
     drawCollarNote(ctx, W * 0.53 + loopSwing, 955 - loopBob, loopScale * 0.55, 'loop-T');
   }
 
-  global.Eps23Scenes = {
+  global.EpisodeScenes = {
     renderBeat,
   };
+  global.Eps23Scenes = global.EpisodeScenes;
 })(window);
