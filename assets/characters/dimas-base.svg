@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" role="img" aria-label="Dimas — Character Base (Scale 5.3)">
+  <!-- Dimas Base Vector: Flat 2D Explainer Style, No Outlines, Front 3/4 View Facing Slightly Right -->
+  <g id="dimas-root">
+    <!-- Back Leg (darker grey-blue #627187) -->
+    <path d="M186,368 C176,412 174,462 176,506 C177,517 192,520 200,519 C208,518 210,508 207,498 C202,460 204,414 212,370 Z" fill="#627187" stroke="none" />
+    <path d="M170,507 C170,498 184,496 198,500 C208,502 208,516 196,519 C182,522 170,516 170,507 Z" fill="#627187" stroke="none" />
+
+    <!-- Front Leg (grey-blue #7a8aa0) -->
+    <path d="M232,370 C238,416 238,464 234,506 C233,516 216,518 210,508 C206,496 210,456 208,372 Z" fill="#7a8aa0" stroke="none" />
+    <path d="M210,509 C210,500 226,496 242,500 C252,503 252,517 240,520 C224,522 210,518 210,509 Z" fill="#7a8aa0" stroke="none" />
+
+    <!-- Back Arm (far arm, darker off-white #dfdcd0 + shadow skin #dfb284) -->
+    <path d="M168,244 C142,268 132,314 140,352 C143,362 159,360 159,348 C155,316 162,282 180,260 Z" fill="#dfdcd0" stroke="none" />
+    <circle cx="150" cy="358" r="14" fill="#dfb284" stroke="none" />
+
+    <!-- Torso (rounded bell-shaped, crisp off-white shirt #f4f2ea) -->
+    <path d="M166,234 C182,226 224,226 238,234 C256,262 262,326 254,370 C248,384 156,384 150,370 C142,326 148,262 166,234 Z" fill="#f4f2ea" stroke="none" />
+
+    <!-- Far Side of Shirt (flat darker shade #dfdcd0) -->
+    <path d="M166,234 C172,231 180,229 188,228 C172,268 170,334 180,382 C168,382 154,380 150,370 C142,326 148,262 166,234 Z" fill="#dfdcd0" stroke="none" />
+
+    <!-- Small Light Grey V Collar Line (#c9c4b6) -->
+    <path d="M192,230 L212,256 L230,230" fill="none" stroke="#c9c4b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Front Arm (rubber-hose off-white #f4f2ea + fair light-tan mitten #efc59a) -->
+    <path d="M242,244 C270,270 278,318 270,356 C268,367 250,365 250,352 C254,320 248,284 228,260 Z" fill="#f4f2ea" stroke="none" />
+    <circle cx="260" cy="362" r="14.5" fill="#efc59a" stroke="none" />
+
+    <!-- Head Group (big round head ~1/3 total height, fair light-tan #efc59a) -->
+    <circle cx="200" cy="168" r="71" fill="#efc59a" stroke="none" />
+
+    <!-- Neat Glossy Black Hair Combed Smoothly to Side (#1f1f1f, NOT spiky) -->
+    <path d="M128,166 C126,120 158,92 202,92 C248,92 276,122 271,164 C264,144 246,124 218,120 C192,134 162,146 134,158 C131,162 130,165 128,166 Z" fill="#1f1f1f" stroke="none" />
+
+    <!-- Blush Ovals (#e07a5f at 35% opacity) -->
+    <ellipse cx="182" cy="190" rx="13" ry="7.5" fill="#e07a5f" opacity="0.35" stroke="none" />
+    <ellipse cx="248" cy="190" rx="13" ry="7.5" fill="#e07a5f" opacity="0.35" stroke="none" />
+
+    <!-- Solid Black Dot Eyes (#2b2b2b) -->
+    <circle cx="194" cy="172" r="6.5" fill="#2b2b2b" stroke="none" />
+    <circle cx="234" cy="172" r="6.5" fill="#2b2b2b" stroke="none" />
+
+    <!-- Thin Curved Eyebrows -->
+    <path d="M184,154 C190,149 198,149 204,154" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M224,154 C230,149 238,149 244,154" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Small Confident Smile (no nose) -->
+    <path d="M202,202 C210,208 220,208 226,201" fill="none" stroke="#2b2b2b" stroke-width="3.4" stroke-linecap="round" />
+  </g>
+</svg>

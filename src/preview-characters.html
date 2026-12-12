@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Character Base — Raka &amp; Dimas</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="preview-page">
+  <div class="preview-shell">
+    <header class="preview-header">
+      <div>
+        <h1 class="preview-title">Inspeksi Character Base: Raka &amp; Dimas</h1>
+        <p class="preview-subtitle">
+          Flat 2D Vector (tanpa outline, rasio tinggi Raka 5.0 vs Dimas 5.3, latar netral <code>#EDEDED</code>)
+        </p>
+      </div>
+
+      <div class="preview-toolbar">
+        <label class="preview-control" for="raka-expression">
+          Ekspresi Raka:
+          <select id="raka-expression" class="preview-select"></select>
+        </label>
+
+        <label class="preview-control" for="dimas-expression">
+          Ekspresi Dimas:
+          <select id="dimas-expression" class="preview-select"></select>
+        </label>
+
+        <button id="toggle-idle" class="preview-btn is-active" type="button">
+          Idle Animation: ON
+        </button>
+      </div>
+    </header>
+
+    <main class="preview-stage">
+      <div class="preview-baseline">
+        <div class="character-slot">
+          <div id="raka-mount"></div>
+          <span class="character-label">Raka — Skala 5.0</span>
+        </div>
+
+        <div class="character-slot">
+          <div id="dimas-mount"></div>
+          <span class="character-label">Dimas — Skala 5.3</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="./characters/raka.js"></script>
+  <script src="./characters/dimas.js"></script>
+  <script>
+    (function () {
+      const raka = window.CharacterRaka.create(document.getElementById('raka-mount'));
+      const dimas = window.CharacterDimas.create(document.getElementById('dimas-mount'));
+
+      const rakaSelect = document.getElementById('raka-expression');
+      const dimasSelect = document.getElementById('dimas-expression');
+      const idleBtn = document.getElementById('toggle-idle');
+
+      raka.expressions.forEach((expr) => {
+        const opt = document.createElement('option');
+        opt.value = expr.id;
+        opt.textContent = expr.label;
+        rakaSelect.appendChild(opt);
+      });
+
+      dimas.expressions.forEach((expr) => {
+        const opt = document.createElement('option');
+        opt.value = expr.id;
+        opt.textContent = expr.label;
+        dimasSelect.appendChild(opt);
+      });
+
+      rakaSelect.addEventListener('change', () => raka.setExpression(rakaSelect.value));
+      dimasSelect.addEventListener('change', () => dimas.setExpression(dimasSelect.value));
+
+      let idleEnabled = true;
+      raka.setIdle(true);
+      dimas.setIdle(true);
+
+      idleBtn.addEventListener('click', () => {
+        idleEnabled = !idleEnabled;
+        idleBtn.classList.toggle('is-active', idleEnabled);
+        idleBtn.textContent = idleEnabled ? 'Idle Animation: ON' : 'Idle Animation: OFF';
+        raka.setIdle(idleEnabled);
+        dimas.setIdle(idleEnabled);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "gerobak-hikmah-lite",
+  "version": "1.0.0",
+  "description": "Lightweight 2.5D vertical cartoon video pipeline (1080x1920 @ 30fps) using HyperFrames, GSAP, and Rive",
+  "main": "scripts/generate-timeline.js",
+  "scripts": {
+    "build:timeline": "node scripts/generate-timeline.js",
+    "preview": "hyperframes preview src",
+    "render": "bash scripts/render.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "hyperframes": "^0.10.36"
+  }
+}

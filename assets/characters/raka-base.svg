@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" role="img" aria-label="Raka — Character Base (Scale 5.0)">
+  <!-- Raka Base Vector: Flat 2D Explainer Style, No Outlines, Front 3/4 View Facing Slightly Left -->
+  <g id="raka-root">
+    <!-- Back Leg (darker navy #233a61) -->
+    <path d="M214,372 C226,412 228,462 226,506 C225,517 210,520 202,519 C194,518 192,508 195,498 C200,460 198,414 190,374 Z" fill="#233a61" stroke="none" />
+    <path d="M194,507 C194,499 208,497 222,500 C231,502 232,515 222,519 C208,522 194,516 194,507 Z" fill="#233a61" stroke="none" />
+
+    <!-- Front Leg (dark navy #2f4b7c) -->
+    <path d="M168,374 C162,418 162,464 166,506 C167,516 184,518 190,508 C194,496 190,456 192,376 Z" fill="#2f4b7c" stroke="none" />
+    <path d="M150,509 C150,500 166,496 182,500 C192,503 192,517 180,520 C164,522 150,518 150,509 Z" fill="#2f4b7c" stroke="none" />
+
+    <!-- Back Arm (far arm, darker brick red #b83223 + shadow skin #c8925f) -->
+    <path d="M232,262 C258,284 268,326 260,362 C257,372 241,370 241,358 C245,328 238,296 220,276 Z" fill="#b83223" stroke="none" />
+    <circle cx="250" cy="368" r="14" fill="#c8925f" stroke="none" />
+
+    <!-- Torso (rounded bell-shaped, brick red #d8402f) -->
+    <path d="M164,250 C178,242 220,242 234,250 C252,276 258,334 250,374 C244,388 154,388 148,374 C140,334 146,276 164,250 Z" fill="#d8402f" stroke="none" />
+
+    <!-- Far Side of Shirt (flat darker shade #b83223) -->
+    <path d="M214,245 C224,246 230,248 234,250 C252,276 258,334 250,374 C246,383 232,385 222,385 C232,342 230,282 214,245 Z" fill="#b83223" stroke="none" />
+
+    <!-- Yellow Zig-Zag Lightning Bolt on Chest (#ffd23f) -->
+    <path d="M188,274 L208,274 L194,306 L212,306 L178,354 L189,316 L172,316 Z" fill="#ffd23f" stroke="none" />
+
+    <!-- Front Arm (rubber-hose brick red #d8402f + tan mitten #d9a374) -->
+    <path d="M158,260 C130,284 122,328 130,366 C132,377 150,375 150,362 C146,332 152,298 172,276 Z" fill="#d8402f" stroke="none" />
+    <circle cx="140" cy="372" r="14.5" fill="#d9a374" stroke="none" />
+
+    <!-- Head Group (big round head ~1/3 total height, #d9a374) -->
+    <circle cx="200" cy="190" r="68" fill="#d9a374" stroke="none" />
+
+    <!-- Spiky Black Hair (#2b2b2b, crown of sharp points + spiky fringe) -->
+    <path d="M132,182 C126,162 114,148 112,136 C126,138 136,144 144,144 C136,120 138,100 144,90 C158,104 166,118 172,126 C178,100 190,82 198,74 C208,94 214,110 218,124 C230,104 246,92 256,88 C254,106 248,122 246,134 C264,126 278,128 286,132 C272,146 264,158 260,168 C272,172 276,182 268,196 C262,174 248,154 226,150 C216,154 208,162 200,170 C194,158 188,150 180,148 C172,158 164,168 156,174 C152,162 146,156 140,154 C136,164 134,174 132,182 Z" fill="#2b2b2b" stroke="none" />
+
+    <!-- Blush Ovals (#e07a5f at 35% opacity) -->
+    <ellipse cx="152" cy="212" rx="13" ry="7.5" fill="#e07a5f" opacity="0.35" stroke="none" />
+    <ellipse cx="218" cy="212" rx="13" ry="7.5" fill="#e07a5f" opacity="0.35" stroke="none" />
+
+    <!-- Solid Black Dot Eyes (#2b2b2b) -->
+    <circle cx="166" cy="194" r="6.5" fill="#2b2b2b" stroke="none" />
+    <circle cx="206" cy="194" r="6.5" fill="#2b2b2b" stroke="none" />
+
+    <!-- Thin Curved Eyebrows (confident smirk: one eyebrow slightly raised) -->
+    <path d="M156,177 C162,172 170,172 176,177" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M196,174 C202,168 210,168 216,174" fill="none" stroke="#2b2b2b" stroke-width="3.2" stroke-linecap="round" />
+
+    <!-- Simple Line Mouth (confident slight smirk, no nose) -->
+    <path d="M174,224 C183,229 194,228 200,221" fill="none" stroke="#2b2b2b" stroke-width="3.4" stroke-linecap="round" />
+  </g>
+</svg>
