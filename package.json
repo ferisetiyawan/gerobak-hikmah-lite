@@ -6,6 +6,10 @@
   "scripts": {
     "new:episode": "node scripts/new-episode.js",
     "build:timeline": "node scripts/generate-timeline.js",
+    "build:sfx": "node scripts/generate-sfx.js",
+    "build:vo": "node scripts/generate-vo.js",
+    "build:meta": "node scripts/generate-metadata.js",
+    "build:thumb": "bash scripts/generate-thumbnail.sh",
     "preview": "bash scripts/preview.sh",
     "render": "bash scripts/render.sh"
   },

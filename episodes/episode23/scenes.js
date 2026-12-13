@@ -17,57 +17,12 @@
   }
 
   function drawTerasMalam(ctx, time, warmLevel) {
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#091024');
-    sky.addColorStop(0.55, '#131d38');
-    sky.addColorStop(1, '#1a2033');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Dinding teras & pintu rumah Raka
-    ctx.fillStyle = '#232c44';
-    ctx.fillRect(0, 180, W, 1180);
-    ctx.fillStyle = '#1b2236';
-    ctx.fillRect(80, 320, 320, 960);
-
-    // Lampu teras kuning hangat di atas
-    const glowAlpha = 0.28 + warmLevel * 0.14 + Math.sin(time * 4) * 0.02;
-    const lampGlow = ctx.createRadialGradient(540, 220, 12, 540, 260, 760);
-    lampGlow.addColorStop(0, `rgba(255, 222, 130, ${glowAlpha.toFixed(3)})`);
-    lampGlow.addColorStop(0.45, 'rgba(255, 190, 90, 0.12)');
-    lampGlow.addColorStop(1, 'rgba(10, 15, 30, 0)');
-    ctx.fillStyle = lampGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.fillStyle = '#ffd978';
-    ctx.beginPath();
-    ctx.arc(540, 200, 26, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Lantai ubin teras
-    ctx.fillStyle = '#2b334b';
-    ctx.fillRect(0, 1260, W, 660);
-    ctx.strokeStyle = 'rgba(12, 16, 28, 0.45)';
-    ctx.lineWidth = 4;
-    for (let y = 1320; y < H; y += 110) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-      ctx.stroke();
+    if (global.GangMelatiBackgrounds) {
+      global.GangMelatiBackgrounds.drawTerasRumah(ctx, time, warmLevel);
+      return;
     }
-    for (let x = 140; x < W; x += 220) {
-      ctx.beginPath();
-      ctx.moveTo(x, 1260);
-      ctx.lineTo(x + (x - 540) * 0.45, H);
-      ctx.stroke();
-    }
-
-    // Sepasang sandal di sudut teras
-    ctx.fillStyle = '#3b6ca8';
-    ctx.beginPath();
-    ctx.ellipse(170, 1460, 46, 20, -0.25, 0, Math.PI * 2);
-    ctx.ellipse(230, 1490, 46, 20, -0.15, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = '#23314d';
+    ctx.fillRect(0, 0, W, H);
   }
 
   function drawCollarNote(ctx, x, y, scale, mode) {
@@ -207,116 +162,21 @@
   }
 
   function drawGangMelatiMalam(ctx, time) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#070b18');
-    bg.addColorStop(0.6, '#121a30');
-    bg.addColorStop(1, '#182032');
-    ctx.fillStyle = bg;
+    if (global.GangMelatiBackgrounds) {
+      global.GangMelatiBackgrounds.drawGangMelati(ctx, time, false);
+      return;
+    }
+    ctx.fillStyle = '#243a6b';
     ctx.fillRect(0, 0, W, H);
-
-    // Siluet rumah kiri & kanan gang sempit
-    ctx.fillStyle = '#0d1324';
-    ctx.fillRect(0, 260, 220, 1220);
-    ctx.fillRect(860, 220, 220, 1260);
-
-    // Lampu jalan berkedip
-    const flicker = Math.sin(time * 22) > 0.7 ? 0.25 : 0.65;
-    ctx.fillStyle = '#2d3748';
-    ctx.fillRect(820, 220, 18, 1220);
-    const streetGlow = ctx.createRadialGradient(800, 240, 10, 800, 320, 520);
-    streetGlow.addColorStop(0, `rgba(255, 214, 120, ${flicker})`);
-    streetGlow.addColorStop(1, 'rgba(255, 214, 120, 0)');
-    ctx.fillStyle = streetGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    // Gerobak dawet Pak Darto terparkir di latar (#3f9d5a + payung #e45b3a)
-    ctx.save();
-    ctx.translate(230, 960);
-    ctx.scale(0.85, 0.85);
-    ctx.fillStyle = '#3f9d5a';
-    ctx.beginPath();
-    ctx.roundRect(-110, 0, 220, 130, 12);
-    ctx.fill();
-    ctx.fillStyle = '#3b3b3b';
-    ctx.beginPath();
-    ctx.arc(-65, 140, 34, 0, Math.PI * 2);
-    ctx.arc(65, 140, 34, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#e45b3a';
-    ctx.beginPath();
-    ctx.moveTo(-140, -60);
-    ctx.quadraticCurveTo(0, -160, 140, -60);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    // Jalan gang
-    ctx.fillStyle = '#1c2338';
-    ctx.fillRect(0, 1240, W, 680);
   }
 
   function drawWarungTutup(ctx, p) {
-    ctx.fillStyle = '#0c1222';
+    if (global.GangMelatiBackgrounds) {
+      global.GangMelatiBackgrounds.drawWarungPakHarjo(ctx, p, false);
+      return;
+    }
+    ctx.fillStyle = '#23365e';
     ctx.fillRect(0, 0, W, H);
-
-    // Fasad warung Pak Harjo
-    ctx.fillStyle = '#2a3347';
-    ctx.fillRect(60, 260, 960, 1140);
-
-    // Rolling door tertutup
-    ctx.fillStyle = '#4f5a6e';
-    ctx.fillRect(140, 440, 680, 880);
-    ctx.strokeStyle = '#394254';
-    ctx.lineWidth = 6;
-    for (let y = 490; y < 1300; y += 52) {
-      ctx.beginPath();
-      ctx.moveTo(140, y);
-      ctx.lineTo(820, y);
-      ctx.stroke();
-    }
-
-    // Kertas "TUTUP" ditempel miring
-    ctx.save();
-    ctx.translate(480, 740);
-    ctx.rotate(-0.12);
-    ctx.fillStyle = '#f5eedc';
-    ctx.fillRect(-130, -60, 260, 120);
-    ctx.fillStyle = '#b93126';
-    ctx.font = '900 54px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('TUTUP', 0, 20);
-    ctx.restore();
-
-    // Dua bungkus roti tergantung tak diambil di pengait kiri
-    [0, 1].forEach((idx) => {
-      ctx.save();
-      ctx.translate(210 + idx * 74, 580);
-      ctx.fillStyle = 'rgba(220, 235, 250, 0.35)';
-      ctx.beginPath();
-      ctx.roundRect(-28, 0, 56, 86, 12);
-      ctx.fill();
-      ctx.fillStyle = '#d9a45b';
-      ctx.beginPath();
-      ctx.roundRect(-20, 24, 40, 48, 8);
-      ctx.fill();
-      ctx.restore();
-    });
-
-    // Celah papan di samping kanan bawah tempat Gembul menyelinap
-    ctx.fillStyle = '#05070e';
-    ctx.fillRect(835, 1080, 155, 240);
-    ctx.fillStyle = '#5a3f28';
-    ctx.fillRect(835, 440, 155, 640);
-
-    // Trotoar depan warung
-    ctx.fillStyle = '#1b2234';
-    ctx.fillRect(0, 1320, W, 600);
-
-    // Sedikit zoom menuju celah papan saat p > 0.5
-    if (p > 0.5) {
-      ctx.fillStyle = 'rgba(255, 210, 120, 0.04)';
-      ctx.fillRect(835, 1080, 155, 240);
-    }
   }
 
   function renderBeat(ctx, beat, time, segStart, segEnd) {
@@ -584,17 +444,13 @@
 
     // BEAT 9: EMOSI KILAS BALIK DIJAUHI (24.4 - 28.0s)
     if (beat === 9) {
-      // Kilas balik siang warna pudar
-      ctx.fillStyle = '#9aa6b8';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#737d8c';
-      ctx.fillRect(0, 1220, W, 700);
-
-      // Warung tutup di latar
-      ctx.fillStyle = '#5c6573';
-      ctx.fillRect(140, 420, 800, 800);
-      ctx.fillStyle = '#474f5c';
-      ctx.fillRect(220, 520, 640, 700);
+      // Kilas balik siang cerah di depan warung yang tutup
+      if (global.GangMelatiBackgrounds) {
+        global.GangMelatiBackgrounds.drawWarungPakHarjo(ctx, 0, true);
+      } else {
+        ctx.fillStyle = '#ccebff';
+        ctx.fillRect(0, 0, W, H);
+      }
 
       // Warga lewat tanpa menoleh (Bima & Dimas / warga gang)
       GM.drawCharacter(ctx, 'dimas', {
@@ -622,27 +478,21 @@
         clear: false,
       });
 
-      // Overlay pudar kilas balik
-      ctx.fillStyle = 'rgba(210, 218, 228, 0.28)';
+      // Tint kilas balik lembut
+      ctx.fillStyle = 'rgba(255, 248, 225, 0.12)';
       ctx.fillRect(0, 0, W, H);
       return;
     }
 
     // BEAT 10: TWIST HATI KILAS BALIK IKAN (28.0 - 32.4s)
     if (beat === 10) {
-      // Kilas balik pagi hangat keemasan
-      const warmBg = ctx.createLinearGradient(0, 0, 0, H);
-      warmBg.addColorStop(0, '#f5d796');
-      warmBg.addColorStop(0.55, '#e8be76');
-      warmBg.addColorStop(1, '#9e7c58');
-      ctx.fillStyle = warmBg;
-      ctx.fillRect(0, 0, W, H);
-
-      // Etalase warung
-      ctx.fillStyle = 'rgba(235, 248, 255, 0.45)';
-      ctx.fillRect(140, 560, 460, 520);
-      ctx.fillStyle = '#7a5232';
-      ctx.fillRect(120, 1080, 840, 60);
+      // Kilas balik pagi cerah keemasan
+      if (global.GangMelatiBackgrounds) {
+        global.GangMelatiBackgrounds.drawKilasBalikPagi(ctx);
+      } else {
+        ctx.fillStyle = '#ffe7a8';
+        ctx.fillRect(0, 0, W, H);
+      }
 
       // Pak Harjo celingak-celinguk lalu menaruh piring ikan untuk Gembul
       GM.drawCharacter(ctx, 'pak-harjo', {

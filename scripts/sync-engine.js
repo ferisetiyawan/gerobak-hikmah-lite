@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT_DIR, 'src');
-const SHARED_FILES = ['styles.css', 'characters.js', 'app.js'];
+const SHARED_FILES = ['styles.css', 'characters.js', 'backgrounds.js', 'app.js'];
 
 function syncEngine(episodeName) {
   const ep = episodeName || 'episode23';

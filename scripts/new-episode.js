@@ -151,6 +151,7 @@ const starterHtml = `<!DOCTYPE html>
   <script src="https://unpkg.com/@rive-app/canvas@2.24.0"></script>
   <script src="./timeline-data.js"></script>
   <script src="./.engine/characters.js"></script>
+  <script src="./.engine/backgrounds.js"></script>
   <script src="./scenes.js"></script>
   <script src="./.engine/app.js"></script>
 </body>
